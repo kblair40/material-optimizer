@@ -35,14 +35,21 @@ Tailwind v4 is wired through a **Turbopack loader**, not the usual PostCSS pipel
 
 There is no `tailwind.config.*` — add theme customization inside `@theme` in `globals.css`.
 
-## Database: Neon (serverless Postgres)
+## Database: Neon (serverless Postgres) + Drizzle
 
 Production database is **Neon direct** (not via Vercel's integration, not Supabase). Expect a `DATABASE_URL` env var. Two things to keep in mind:
 
 - Neon free-tier databases scale to zero when idle, so the first query after inactivity pays a short cold-start. Do not mistake this for a bug.
 - Neon's branching maps naturally onto Vercel preview deploys — each preview can target its own DB branch. Prefer this over sharing one branch across environments.
 
-Driver and migration tooling are not yet chosen; don't assume a specific client (`@neondatabase/serverless`, `pg`, Drizzle, Prisma, etc.) until it appears in `package.json`.
+Driver is **`@neondatabase/serverless`** (HTTP-based) wrapped by **Drizzle** via `drizzle-orm/neon-http`. `lib/db.ts` exports `db` and starts with `import "server-only"` — any new DB-touching module should do the same so the connection URL cannot leak into a client bundle.
+
+**Schema and migrations:**
+
+- Tables go in `lib/schema.ts` (`drizzle-orm/pg-core`). Generated SQL migrations land in `drizzle/`.
+- `drizzle.config.ts` calls `@next/env`'s `loadEnvConfig` so `drizzle-kit` picks up `.env.local` the same way Next does — no `dotenv-cli` prefix needed.
+- Workflow: edit schema → `npm run db:generate` (writes a migration) → commit the generated SQL → `npm run db:migrate` to apply. Use `npm run db:push` for quick dev prototyping (skips migration files); `npm run db:studio` opens Drizzle's DB GUI.
+- `drizzle-orm/neon-http` runs each statement as one HTTP round-trip and **does not support `db.transaction(...)`**. If a call site needs multi-statement transactions, switch that one to `drizzle-orm/neon-serverless` (WebSocket); don't change the default.
 
 ## Layout + path conventions
 
