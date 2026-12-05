@@ -30,7 +30,7 @@ const MATERIALS: { id: number; name: string }[] = [
 ];
 
 type PanelFormProps = {
-  panelId: string;
+  panelId: number;
 };
 
 export function PanelForm({ panelId }: PanelFormProps) {
@@ -68,6 +68,8 @@ export function PanelForm({ panelId }: PanelFormProps) {
         min={0}
         aria-label="Length"
         className="h-8 w-20 text-right"
+        size={4}
+        // className="h-8 w-20 text-right"
         {...register("length", { valueAsNumber: true })}
       />
       <Input
@@ -76,6 +78,7 @@ export function PanelForm({ panelId }: PanelFormProps) {
         min={0}
         aria-label="Width"
         className="h-8 w-20 text-right"
+        // className="h-8 w-20 text-right"
         {...register("width", { valueAsNumber: true })}
       />
       <Input
@@ -84,6 +87,7 @@ export function PanelForm({ panelId }: PanelFormProps) {
         min={1}
         aria-label="Quantity"
         className="h-8 w-16 text-right"
+        // className="h-8 w-16 text-right"
         {...register("quantity", { valueAsNumber: true })}
       />
 

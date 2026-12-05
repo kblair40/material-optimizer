@@ -37,7 +37,7 @@ export function Inputs() {
               </span>
             </span>
           </AccordionTrigger>
-          <AccordionContent className="px-3">
+          <AccordionContent className="px-3 gap-y-0.5 flex flex-col">
             {inputs.panels.length === 0 ? (
               <div className="flex h-32 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
                 No panels added
