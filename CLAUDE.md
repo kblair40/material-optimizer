@@ -25,6 +25,11 @@ Three non-default features are on and shape how code should be written:
 
 If behavior around caching/prefetching looks surprising, check these flags before assuming a bug.
 
+## Components: ShadCN
+
+Components should be added/installed from the shadcn/ui library of components.
+
+
 ## Styling: Tailwind v4 via Turbopack (not PostCSS)
 
 Tailwind v4 is wired through a **Turbopack loader**, not the usual PostCSS pipeline:
@@ -61,3 +66,5 @@ Driver is **`@neondatabase/serverless`** (HTTP-based) wrapped by **Drizzle** via
 - Use `npm` for all package operations, not bun or yarn
 - TypeScript strict mode — no `any` types
 - Server components by default; client components only when needed
+
+Design references live in .claude/design-refs/. Each .png has a sibling .txt with specs. Consult them before writing layout code.
