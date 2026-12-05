@@ -1,6 +1,12 @@
+"use client";
+
 import { Ruler } from "lucide-react";
 
+import { useCutInput } from "@/store/CutInputContext";
+
 export function VisualizedCuts() {
+  const inputs = useCutInput();
+  
   return (
     <section
       aria-label="Visualized cuts"

@@ -9,8 +9,11 @@ import {
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { useCutInput } from "@/store/CutInputContext";
 
 export function Inputs() {
+  const inputs = useCutInput();
+
   return (
     <section
       aria-label="Inputs"

@@ -1,6 +1,12 @@
+"use client"
+
 import { BarChart3, Scissors } from "lucide-react";
 
+import { useCutInput } from "@/store/CutInputContext";
+
 export function DetailedOutput() {
+  const inputs = useCutInput();
+
   return (
     <section
       aria-label="Detailed output"
