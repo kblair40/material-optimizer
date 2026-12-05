@@ -10,7 +10,8 @@ import {
 } from "react";
 
 export interface Panel {
-  id: string;
+  // id: string;
+  id: number;
   length: number;
   width: number;
   quantity: number;
@@ -45,8 +46,8 @@ export const DEFAULT_OPTIONS: CutOptions = {
   // grainDirection: false,
 };
 
-const makePanel = (): Panel => ({
-  id: crypto.randomUUID(),
+const makePanel = (numPanels = 0): Panel => ({
+  id: numPanels + 1,
   length: 0,
   width: 0,
   quantity: 1,
@@ -66,8 +67,8 @@ interface CutInputContextValue {
   stockSheets: StockSheet[];
   options: CutOptions;
   addPanel: () => void;
-  updatePanel: (id: string, updates: Partial<Omit<Panel, "id">>) => void;
-  removePanel: (id: string) => void;
+  updatePanel: (id: number, updates: Partial<Omit<Panel, "id">>) => void;
+  removePanel: (id: number) => void;
   addStockSheet: () => void;
   updateStockSheet: (
     id: string,
@@ -87,11 +88,11 @@ export function CutInputProvider({ children }: { children: ReactNode }) {
   const [options, setOptions] = useState<CutOptions>(DEFAULT_OPTIONS);
 
   const addPanel = useCallback(() => {
-    setPanels((prev) => [...prev, makePanel()]);
+    setPanels((prev) => [...prev, makePanel(prev.length)]);
   }, []);
 
   const updatePanel = useCallback(
-    (id: string, updates: Partial<Omit<Panel, "id">>) => {
+    (id: number, updates: Partial<Omit<Panel, "id">>) => {
       setPanels((prev) =>
         prev.map((p) => (p.id === id ? { ...p, ...updates } : p))
       );
@@ -99,7 +100,7 @@ export function CutInputProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  const removePanel = useCallback((id: string) => {
+  const removePanel = useCallback((id: number) => {
     setPanels((prev) => prev.filter((p) => p.id !== id));
   }, []);
 
