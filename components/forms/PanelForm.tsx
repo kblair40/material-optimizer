@@ -1,0 +1,131 @@
+"use client";
+
+import { useEffect } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { Trash2 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useCutInput } from "@/store/CutInputContext";
+
+type FormValues = {
+  length: number;
+  width: number;
+  quantity: number;
+  materialId?: number;
+};
+
+const MATERIALS: { id: number; name: string }[] = [
+  { id: 1, name: "Plywood" },
+  { id: 2, name: "MDF" },
+  { id: 3, name: "OSB" },
+  { id: 4, name: "Melamine" },
+];
+
+type PanelFormProps = {
+  panelId: string;
+};
+
+export function PanelForm({ panelId }: PanelFormProps) {
+  const { panels, options, updatePanel, removePanel } = useCutInput();
+  const panel = panels.find((p) => p.id === panelId);
+
+  const { register, control, watch } = useForm<FormValues>({
+    defaultValues: {
+      length: panel?.length ?? 0,
+      width: panel?.width ?? 0,
+      quantity: panel?.quantity ?? 1,
+      materialId: panel?.materialId,
+    },
+  });
+
+  useEffect(() => {
+    const sub = watch((values) => {
+      updatePanel(panelId, {
+        length: Number(values.length) || 0,
+        width: Number(values.width) || 0,
+        quantity: Number(values.quantity) || 0,
+        materialId: values.materialId,
+      });
+    });
+    return () => sub.unsubscribe();
+  }, [watch, panelId, updatePanel]);
+
+  if (!panel) return null;
+
+  return (
+    <form className="flex items-center gap-2">
+      <Input
+        type="number"
+        step="any"
+        min={0}
+        aria-label="Length"
+        className="h-8 w-20 text-right"
+        {...register("length", { valueAsNumber: true })}
+      />
+      <Input
+        type="number"
+        step="any"
+        min={0}
+        aria-label="Width"
+        className="h-8 w-20 text-right"
+        {...register("width", { valueAsNumber: true })}
+      />
+      <Input
+        type="number"
+        step={1}
+        min={1}
+        aria-label="Quantity"
+        className="h-8 w-16 text-right"
+        {...register("quantity", { valueAsNumber: true })}
+      />
+
+      {options.materials && (
+        <Controller
+          control={control}
+          name="materialId"
+          render={({ field }) => (
+            <Select
+              value={field.value != null ? String(field.value) : ""}
+              onValueChange={(v) =>
+                field.onChange(v ? Number(v) : undefined)
+              }
+            >
+              <SelectTrigger
+                aria-label="Material"
+                className="h-8 min-w-[9ch]"
+              >
+                <SelectValue placeholder="Material" />
+              </SelectTrigger>
+              <SelectContent>
+                {MATERIALS.map((m) => (
+                  <SelectItem key={m.id} value={String(m.id)}>
+                    {m.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+        />
+      )}
+
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Remove panel"
+        onClick={() => removePanel(panelId)}
+        className="ml-auto"
+      >
+        <Trash2 />
+      </Button>
+    </form>
+  );
+}

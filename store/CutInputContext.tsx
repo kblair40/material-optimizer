@@ -81,7 +81,8 @@ interface CutInputContextValue {
 const CutInputContext = createContext<CutInputContextValue | null>(null);
 
 export function CutInputProvider({ children }: { children: ReactNode }) {
-  const [panels, setPanels] = useState<Panel[]>([]);
+  const [panels, setPanels] = useState<Panel[]>([makePanel()]);
+  // const [panels, setPanels] = useState<Panel[]>([]);
   const [stockSheets, setStockSheets] = useState<StockSheet[]>([]);
   const [options, setOptions] = useState<CutOptions>(DEFAULT_OPTIONS);
 

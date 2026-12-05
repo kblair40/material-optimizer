@@ -10,6 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useCutInput } from "@/store/CutInputContext";
+import { PanelForm } from "../forms/PanelForm";
 
 export function Inputs() {
   const inputs = useCutInput();
@@ -37,9 +38,15 @@ export function Inputs() {
             </span>
           </AccordionTrigger>
           <AccordionContent className="px-3">
-            <div className="flex h-32 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
-              No panels added
-            </div>
+            {inputs.panels.length === 0 ? (
+              <div className="flex h-32 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
+                No panels added
+              </div>
+            ) : (
+              inputs.panels.map(p => {
+                return <PanelForm panelId={p.id} />
+              })
+            )}
           </AccordionContent>
         </AccordionItem>
 
