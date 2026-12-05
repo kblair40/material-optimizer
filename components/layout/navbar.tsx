@@ -21,7 +21,7 @@ export function Navbar() {
           </span>
           <Separator
             orientation="vertical"
-            className="mx-2 !h-5 bg-neutral-700"
+            className="mx-2 h-5! bg-neutral-700"
           />
         </div>
 

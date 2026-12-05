@@ -1,0 +1,175 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+
+export interface Panel {
+  id: string;
+  length: number;
+  width: number;
+  quantity: number;
+  label: string;
+}
+
+export interface StockSheet {
+  id: string;
+  length: number;
+  width: number;
+  quantity: number;
+  label: string;
+}
+
+export interface CutOptions {
+  kerf: number;
+  fitOnOneSheet: boolean;
+  labels: boolean;
+  materials: boolean;
+  edgeBanding: boolean;
+  grainDirection: boolean;
+}
+
+export const DEFAULT_OPTIONS: CutOptions = {
+  kerf: 0.13,
+  fitOnOneSheet: false,
+  labels: true,
+  materials: false,
+  edgeBanding: false,
+  grainDirection: false,
+};
+
+const makePanel = (): Panel => ({
+  id: crypto.randomUUID(),
+  length: 0,
+  width: 0,
+  quantity: 1,
+  label: "",
+});
+
+const makeStockSheet = (): StockSheet => ({
+  id: crypto.randomUUID(),
+  length: 0,
+  width: 0,
+  quantity: 1,
+  label: "",
+});
+
+interface CutInputContextValue {
+  panels: Panel[];
+  stockSheets: StockSheet[];
+  options: CutOptions;
+  addPanel: () => void;
+  updatePanel: (id: string, updates: Partial<Omit<Panel, "id">>) => void;
+  removePanel: (id: string) => void;
+  addStockSheet: () => void;
+  updateStockSheet: (
+    id: string,
+    updates: Partial<Omit<StockSheet, "id">>
+  ) => void;
+  removeStockSheet: (id: string) => void;
+  setOption: <K extends keyof CutOptions>(key: K, value: CutOptions[K]) => void;
+  reset: () => void;
+}
+
+const CutInputContext = createContext<CutInputContextValue | null>(null);
+
+export function CutInputProvider({ children }: { children: ReactNode }) {
+  const [panels, setPanels] = useState<Panel[]>([]);
+  const [stockSheets, setStockSheets] = useState<StockSheet[]>([]);
+  const [options, setOptions] = useState<CutOptions>(DEFAULT_OPTIONS);
+
+  const addPanel = useCallback(() => {
+    setPanels((prev) => [...prev, makePanel()]);
+  }, []);
+
+  const updatePanel = useCallback(
+    (id: string, updates: Partial<Omit<Panel, "id">>) => {
+      setPanels((prev) =>
+        prev.map((p) => (p.id === id ? { ...p, ...updates } : p))
+      );
+    },
+    []
+  );
+
+  const removePanel = useCallback((id: string) => {
+    setPanels((prev) => prev.filter((p) => p.id !== id));
+  }, []);
+
+  const addStockSheet = useCallback(() => {
+    setStockSheets((prev) => [...prev, makeStockSheet()]);
+  }, []);
+
+  const updateStockSheet = useCallback(
+    (id: string, updates: Partial<Omit<StockSheet, "id">>) => {
+      setStockSheets((prev) =>
+        prev.map((s) => (s.id === id ? { ...s, ...updates } : s))
+      );
+    },
+    []
+  );
+
+  const removeStockSheet = useCallback((id: string) => {
+    setStockSheets((prev) => prev.filter((s) => s.id !== id));
+  }, []);
+
+  const setOption = useCallback(
+    <K extends keyof CutOptions>(key: K, value: CutOptions[K]) => {
+      setOptions((prev) => ({ ...prev, [key]: value }));
+    },
+    []
+  );
+
+  const reset = useCallback(() => {
+    setPanels([]);
+    setStockSheets([]);
+    setOptions(DEFAULT_OPTIONS);
+  }, []);
+
+  const value = useMemo<CutInputContextValue>(
+    () => ({
+      panels,
+      stockSheets,
+      options,
+      addPanel,
+      updatePanel,
+      removePanel,
+      addStockSheet,
+      updateStockSheet,
+      removeStockSheet,
+      setOption,
+      reset,
+    }),
+    [
+      panels,
+      stockSheets,
+      options,
+      addPanel,
+      updatePanel,
+      removePanel,
+      addStockSheet,
+      updateStockSheet,
+      removeStockSheet,
+      setOption,
+      reset,
+    ]
+  );
+
+  return (
+    <CutInputContext.Provider value={value}>
+      {children}
+    </CutInputContext.Provider>
+  );
+}
+
+export function useCutInput() {
+  const ctx = useContext(CutInputContext);
+  if (!ctx) {
+    throw new Error("useCutInput must be used within a CutInputProvider");
+  }
+  return ctx;
+}
