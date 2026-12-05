@@ -45,7 +45,7 @@ export function Inputs() {
 
         <AccordionItem
           value="stock"
-          className="flex min-h-0 flex-col !border-b-0"
+          className="flex min-h-0 flex-col border-b-0!"
         >
           <AccordionTrigger className="px-3">
             <span className="inline-flex items-center gap-2">

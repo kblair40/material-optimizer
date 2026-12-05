@@ -15,6 +15,8 @@ export interface Panel {
   width: number;
   quantity: number;
   label: string;
+  order?: number;
+  materialId?: number;
 }
 
 export interface StockSheet {
@@ -30,8 +32,8 @@ export interface CutOptions {
   fitOnOneSheet: boolean;
   labels: boolean;
   materials: boolean;
-  edgeBanding: boolean;
-  grainDirection: boolean;
+  // edgeBanding: boolean;
+  // grainDirection: boolean;
 }
 
 export const DEFAULT_OPTIONS: CutOptions = {
@@ -39,8 +41,8 @@ export const DEFAULT_OPTIONS: CutOptions = {
   fitOnOneSheet: false,
   labels: true,
   materials: false,
-  edgeBanding: false,
-  grainDirection: false,
+  // edgeBanding: false,
+  // grainDirection: false,
 };
 
 const makePanel = (): Panel => ({
