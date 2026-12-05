@@ -1,0 +1,117 @@
+"use client";
+
+import { Cog, Layers, PanelsTopLeft } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+
+export function Inputs() {
+  return (
+    <section
+      aria-label="Inputs"
+      className="flex h-full min-h-0 flex-col border-b border-border md:border-b-0 md:border-r"
+    >
+      <Accordion
+        defaultValue={["panels", "stock", "options"]}
+        className="flex min-h-0 flex-1 flex-col divide-y divide-border"
+      >
+        <AccordionItem
+          value="panels"
+          className="flex min-h-0 flex-col !border-b-0"
+        >
+          <AccordionTrigger className="px-3">
+            <span className="inline-flex items-center gap-2">
+              <PanelsTopLeft className="size-4 text-muted-foreground" />
+              Panels
+              <span className="text-xs font-normal text-muted-foreground">
+                (0)
+              </span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="px-3">
+            <div className="flex h-32 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
+              No panels added
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem
+          value="stock"
+          className="flex min-h-0 flex-col !border-b-0"
+        >
+          <AccordionTrigger className="px-3">
+            <span className="inline-flex items-center gap-2">
+              <Layers className="size-4 text-muted-foreground" />
+              Stock sheets
+              <span className="text-xs font-normal text-muted-foreground">
+                (0)
+              </span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="px-3">
+            <div className="flex h-24 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
+              No stock sheets added
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem
+          value="options"
+          className="flex min-h-0 flex-col !border-b-0"
+        >
+          <AccordionTrigger className="px-3">
+            <span className="inline-flex items-center gap-2">
+              <Cog className="size-4 text-muted-foreground" />
+              Options
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="px-3">
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-3">
+                <label
+                  htmlFor="kerf"
+                  className="text-sm text-foreground"
+                >
+                  Kerf (cut width)
+                </label>
+                <Input
+                  id="kerf"
+                  defaultValue="0.13"
+                  className="h-8 w-20 text-right"
+                />
+              </div>
+              <OptionToggle label="Fit on one sheet" />
+              <OptionToggle label="Labels" defaultChecked />
+              <OptionToggle label="Materials" />
+              <OptionToggle label="Edge banding" />
+              <OptionToggle label="Grain direction" />
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </section>
+  );
+}
+
+function OptionToggle({
+  label,
+  defaultChecked,
+}: {
+  label: string;
+  defaultChecked?: boolean;
+}) {
+  const id = `opt-${label.toLowerCase().replace(/\s+/g, "-")}`;
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <label htmlFor={id} className="text-sm text-foreground">
+        {label}
+      </label>
+      <Switch id={id} defaultChecked={defaultChecked} />
+    </div>
+  );
+}
