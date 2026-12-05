@@ -44,7 +44,7 @@ export function Inputs() {
               </div>
             ) : (
               inputs.panels.map(p => {
-                return <PanelForm panelId={p.id} />
+                return <PanelForm panelId={p.id} key={p.id} />
               })
             )}
           </AccordionContent>
