@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { Cog, Layers, PanelsTopLeft } from "lucide-react";
 import {
   Accordion,
@@ -43,6 +44,9 @@ const panelRowClasses = cva("grid", {
 export function Inputs() {
   const inputs = useCutInput();
 
+  const showMaterials = inputs.options.materials;
+  const panelFormRowClass = showMaterials ? 'panel-form-row-with-materials' : 'panel-form-row';
+
   return (
     <section
       aria-label="Inputs"
@@ -66,13 +70,23 @@ export function Inputs() {
             </span>
           </AccordionTrigger>
           <AccordionContent className="px-3 gap-y-0.5 flex flex-col">
+            <div className={cn(panelFormRowClass, '*:border!')}>
+              <div className='w-full'></div>
+              <div>Length</div>
+              <div>Width</div>
+              <div>Qty</div>
+              {!!showMaterials && <div>Material</div>}
+              <div>Label</div>
+              <div></div>
+            </div>
+
             {inputs.panels.length === 0 ? (
-              <div className="flex h-32 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
+              <div className="col-span-full flex h-32 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
                 No panels added
               </div>
             ) : (
               inputs.panels.map(p => {
-                return <PanelForm panelId={p.id} key={p.id} />
+                return <PanelForm panelId={p.id} className={panelFormRowClass} key={p.id} />
               })
             )}
           </AccordionContent>

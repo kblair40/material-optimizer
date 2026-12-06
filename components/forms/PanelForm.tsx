@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Trash2 } from "lucide-react";
+import { cn } from 'cn';
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ type FormValues = {
   width: number;
   quantity: number;
   materialId?: number;
+  label?: string;
 };
 
 const MATERIALS: { id: number; name: string }[] = [
@@ -31,9 +33,10 @@ const MATERIALS: { id: number; name: string }[] = [
 
 type PanelFormProps = {
   panelId: number;
+  className?: string;
 };
 
-export function PanelForm({ panelId }: PanelFormProps) {
+export function PanelForm({ panelId, className }: PanelFormProps) {
   const { panels, options, updatePanel, removePanel } = useCutInput();
   const panel = panels.find((p) => p.id === panelId);
 
@@ -61,33 +64,38 @@ export function PanelForm({ panelId }: PanelFormProps) {
   if (!panel) return null;
 
   return (
-    <form className="flex items-center gap-2">
+    // <form className={cn("flex items-center gap-2", className, '*:border!')}>
+    <form className={cn("", className, '*:border!')}>
+      <div className="h-6" />
+
       <Input
         type="number"
         step="any"
         min={0}
         aria-label="Length"
-        className="h-8 w-20 text-right"
+        className={cn("h-6 text-right ")}
         size={4}
-        // className="h-8 w-20 text-right"
+        // className="h-6 w-20 text-right"
         {...register("length", { valueAsNumber: true })}
       />
+
       <Input
         type="number"
         step="any"
         min={0}
         aria-label="Width"
-        className="h-8 w-20 text-right"
-        // className="h-8 w-20 text-right"
+        className="h-6 text-right"
+        // className="h-6 w-20 text-right"
         {...register("width", { valueAsNumber: true })}
       />
+
       <Input
         type="number"
         step={1}
         min={1}
         aria-label="Quantity"
-        className="h-8 w-16 text-right"
-        // className="h-8 w-16 text-right"
+        className="h-6 text-right"
+        // className="h-6 w-16 text-right"
         {...register("quantity", { valueAsNumber: true })}
       />
 
@@ -104,7 +112,8 @@ export function PanelForm({ panelId }: PanelFormProps) {
             >
               <SelectTrigger
                 aria-label="Material"
-                className="h-8 min-w-[9ch]"
+                className="h-6"
+              // className="h-6 min-w-[9ch]"
               >
                 <SelectValue placeholder="Material" />
               </SelectTrigger>
@@ -120,16 +129,25 @@ export function PanelForm({ panelId }: PanelFormProps) {
         />
       )}
 
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon-sm"
-        aria-label="Remove panel"
-        onClick={() => removePanel(panelId)}
-        className="ml-auto"
-      >
-        <Trash2 />
-      </Button>
+      <Input
+        aria-label="Label"
+        className="h-6 text-right"
+        // className="h-6 w-16 text-right"
+        {...register("label")}
+      />
+
+      <div className="h-6">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Remove panel"
+          onClick={() => removePanel(panelId)}
+          className="ml-auto h-6 p-0.5"
+        >
+          <Trash2 />
+        </Button>
+      </div>
     </form>
   );
 }
