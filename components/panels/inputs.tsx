@@ -11,6 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useCutInput } from "@/store/CutInputContext";
 import { PanelForm } from "../forms/PanelForm";
+import { cn } from '@/lib/utils'
+
+// export const panelRowClasses = cn
 
 export function Inputs() {
   const inputs = useCutInput();
