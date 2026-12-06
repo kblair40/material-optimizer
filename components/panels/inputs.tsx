@@ -12,8 +12,33 @@ import { Switch } from "@/components/ui/switch";
 import { useCutInput } from "@/store/CutInputContext";
 import { PanelForm } from "../forms/PanelForm";
 import { cn } from '@/lib/utils'
+import { cva, type VariantProps } from "class-variance-authority";
 
-// export const panelRowClasses = cn
+const panelRowClasses = cva("grid", {
+  variants: {
+    // intent: {
+    //   primary: "bg-blue-600 text-white hover:bg-blue-500",
+    //   secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200",
+    // },
+    withMaterials: {
+      true: 'grid-rows-[20px_48px_48px_32px_64px_64px_64px]',
+      false: 'grid-rows-[20px_48px_48px_32px_64px_64px]'
+    }
+  },
+  defaultVariants: {
+    // intent: "primary",
+    // size: "md",
+  },
+  // compoundVariants: {
+
+  // }
+
+});
+
+// export const panelRowClasses = cn(
+//   'grid',
+//   'grid-rows-[20px_48px_48px_32px_]'
+// )
 
 export function Inputs() {
   const inputs = useCutInput();

@@ -128,3 +128,12 @@
     @apply font-sans;
   }
 }
+
+@layer base {
+  .panel-form-row {
+    @apply grid grid-rows-[20px_48px_48px_32px_64px_64px]
+  }
+  .panel-form-row-with-materials {
+    @apply grid grid-rows-[20px_48px_48px_32px_64px_64px_64px]
+  }
+}
