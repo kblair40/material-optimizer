@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Trash2 } from "lucide-react";
+import { Trash2, GripVertical } from "lucide-react";
 import { cn } from 'cn';
 
 import { Button } from "@/components/ui/button";
@@ -68,7 +68,8 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
     <div>
       {/* <form className={cn("", className, '*:border!')}> */}
       <form className={cn("", className, '')}>
-        <div className="h-6" />
+        {/* <div className="h-6" /> */}
+        <GripVertical />
 
         <Input
           type="number"

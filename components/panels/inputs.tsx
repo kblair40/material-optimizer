@@ -43,7 +43,7 @@ export function Inputs() {
           </AccordionTrigger>
           <AccordionContent className="px-3 gap-y-0.5 flex flex-col">
             {/* <div className={cn(panelFormRowClass, '*:border!')}> */}
-            <div className={cn(panelFormRowClass, 'text-xs font-medium')}>
+            <div className={cn(panelFormRowClass, 'text-xs font-medium', '*:border!')}>
               <div className='w-full'></div>
               <div>Length</div>
               <div>Width</div>
