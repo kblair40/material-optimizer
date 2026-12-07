@@ -66,7 +66,8 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
   return (
     // <form className={cn("flex items-center gap-2", className, '*:border!')}>
     <div>
-      <form className={cn("", className, '*:border!')}>
+      {/* <form className={cn("", className, '*:border!')}> */}
+      <form className={cn("", className, '')}>
         <div className="h-6" />
 
         <Input
@@ -74,7 +75,7 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
           step="any"
           min={0}
           aria-label="Length"
-          className={cn("h-6 text-right ")}
+          className={cn("h-6 text-right p-1")}
           size={4}
           // className="h-6 w-20 text-right"
           {...register("length", { valueAsNumber: true })}
@@ -85,7 +86,7 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
           step="any"
           min={0}
           aria-label="Width"
-          className="h-6 text-right"
+          className={cn("h-6 text-right p-1")}
           // className="h-6 w-20 text-right"
           {...register("width", { valueAsNumber: true })}
         />
@@ -95,7 +96,7 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
           step={1}
           min={1}
           aria-label="Quantity"
-          className="h-6 text-right"
+          className={cn("h-6 text-right p-1")}
           // className="h-6 w-16 text-right"
           {...register("quantity", { valueAsNumber: true })}
         />
@@ -113,10 +114,11 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
               >
                 <SelectTrigger
                   aria-label="Material"
-                  className="h-6"
-                // className="h-6 min-w-[9ch]"
+                  className={cn("h-6! w-full")}
+                  size="sm"
                 >
-                  <SelectValue placeholder="Material" />
+                  {/* <SelectValue placeholder="Material" /> */}
+                  <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {MATERIALS.map((m) => (
@@ -132,7 +134,7 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
 
         <Input
           aria-label="Label"
-          className="h-6 text-right"
+          className={cn("h-6 p-1")}
           // className="h-6 w-16 text-right"
           {...register("label")}
         />

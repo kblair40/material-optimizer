@@ -1,45 +1,17 @@
 "use client";
 
-import { Fragment } from "react";
 import { Cog, Layers, PanelsTopLeft } from "lucide-react";
+
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
 import { useCutInput } from "@/store/CutInputContext";
 import { PanelForm } from "../forms/PanelForm";
+import { OptionsForm } from "../forms/OptionsForm";
 import { cn } from '@/lib/utils'
-import { cva, type VariantProps } from "class-variance-authority";
-
-const panelRowClasses = cva("grid", {
-  variants: {
-    // intent: {
-    //   primary: "bg-blue-600 text-white hover:bg-blue-500",
-    //   secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200",
-    // },
-    withMaterials: {
-      true: 'grid-rows-[20px_48px_48px_32px_64px_64px_64px]',
-      false: 'grid-rows-[20px_48px_48px_32px_64px_64px]'
-    }
-  },
-  defaultVariants: {
-    // intent: "primary",
-    // size: "md",
-  },
-  // compoundVariants: {
-
-  // }
-
-});
-
-// export const panelRowClasses = cn(
-//   'grid',
-//   'grid-rows-[20px_48px_48px_32px_]'
-// )
 
 export function Inputs() {
   const inputs = useCutInput();
@@ -58,7 +30,7 @@ export function Inputs() {
       >
         <AccordionItem
           value="panels"
-          className="flex min-h-0 flex-col !border-b-0"
+          className="flex min-h-0 flex-col border-b-0!"
         >
           <AccordionTrigger className="px-3">
             <span className="inline-flex items-center gap-2">
@@ -70,7 +42,8 @@ export function Inputs() {
             </span>
           </AccordionTrigger>
           <AccordionContent className="px-3 gap-y-0.5 flex flex-col">
-            <div className={cn(panelFormRowClass, '*:border!')}>
+            {/* <div className={cn(panelFormRowClass, '*:border!')}> */}
+            <div className={cn(panelFormRowClass, 'text-xs font-medium')}>
               <div className='w-full'></div>
               <div>Length</div>
               <div>Width</div>
@@ -123,26 +96,7 @@ export function Inputs() {
             </span>
           </AccordionTrigger>
           <AccordionContent className="px-3">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-3">
-                <label
-                  htmlFor="kerf"
-                  className="text-sm text-foreground"
-                >
-                  Kerf (cut width)
-                </label>
-                <Input
-                  id="kerf"
-                  defaultValue="0.13"
-                  className="h-8 w-20 text-right"
-                />
-              </div>
-              <OptionToggle label="Fit on one sheet" />
-              <OptionToggle label="Labels" defaultChecked />
-              <OptionToggle label="Materials" />
-              <OptionToggle label="Edge banding" />
-              <OptionToggle label="Grain direction" />
-            </div>
+            <OptionsForm />
           </AccordionContent>
         </AccordionItem>
       </Accordion>
@@ -150,20 +104,3 @@ export function Inputs() {
   );
 }
 
-function OptionToggle({
-  label,
-  defaultChecked,
-}: {
-  label: string;
-  defaultChecked?: boolean;
-}) {
-  const id = `opt-${label.toLowerCase().replace(/\s+/g, "-")}`;
-  return (
-    <div className="flex items-center justify-between gap-3">
-      <label htmlFor={id} className="text-sm text-foreground">
-        {label}
-      </label>
-      <Switch id={id} defaultChecked={defaultChecked} />
-    </div>
-  );
-}
