@@ -17,16 +17,21 @@ export function Inputs() {
   const inputs = useCutInput();
 
   const showMaterials = inputs.options.materials;
-  const panelFormRowClass = showMaterials ? 'panel-form-row-with-materials' : 'panel-form-row';
+  const showLabels = inputs.options.labels;
+  const panelFormRowClass = (showMaterials && showLabels) ? 'panel-form-row-with-materials-and-label' : (showMaterials || showLabels) ? 'panel-form-row-with-materials-or-label' : 'panel-form-row';
 
   return (
     <section
       aria-label="Inputs"
-      className="flex h-full min-h-0 flex-col border-b border-border md:border-b-0 md:border-r"
+      className={cn(
+        "flex h-full min-h-0 flex-col border-b border-border md:border-b-0 md:border-r",
+        "max-w-110" 
+      )}
     >
       <Accordion
         defaultValue={["panels", "stock", "options"]}
         className="flex min-h-0 flex-1 flex-col divide-y divide-border"
+        multiple
       >
         <AccordionItem
           value="panels"
@@ -39,17 +44,18 @@ export function Inputs() {
               <span className="text-xs font-normal text-muted-foreground">
                 (0)
               </span>
+
+              <span>{panelFormRowClass}</span>
             </span>
           </AccordionTrigger>
           <AccordionContent className="px-3 gap-y-0.5 flex flex-col">
-            {/* <div className={cn(panelFormRowClass, '*:border!')}> */}
             <div className={cn(panelFormRowClass, 'text-xs font-medium', '*:border!')}>
               <div className='w-full'></div>
               <div>Length</div>
               <div>Width</div>
               <div>Qty</div>
               {!!showMaterials && <div>Material</div>}
-              <div>Label</div>
+              {!!showLabels && <div>Label</div>}
               <div></div>
             </div>
 

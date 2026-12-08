@@ -50,10 +50,10 @@ export type DefaultPanel = (Required<Pick<Panel, 'id' | 'order'>> & Partial<Pane
 const makePanel = (numPanels = 0): DefaultPanel => ({
   id: numPanels + 1,
   order: numPanels + 1,
-  length: 0,
-  width: 0,
-  quantity: 1,
-  label: "",
+  // length: 0,
+  // width: 0,
+  // quantity: 1,
+  // label: "",
 });
 // const makePanel = (numPanels = 0): Panel => ({
 //   id: numPanels + 1,

@@ -41,12 +41,12 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
   const panel = panels.find((p) => p.id === panelId);
 
   const { register, control, watch } = useForm<FormValues>({
-    defaultValues: {
-      length: panel?.length ?? 0,
-      width: panel?.width ?? 0,
-      quantity: panel?.quantity ?? 1,
-      materialId: panel?.materialId,
-    },
+    // defaultValues: {
+    //   length: panel?.length ?? 0,
+    //   width: panel?.width ?? 0,
+    //   quantity: panel?.quantity ?? 1,
+    //   materialId: panel?.materialId,
+    // },
   });
 
   useEffect(() => {
@@ -76,7 +76,7 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
           step="any"
           min={0}
           aria-label="Length"
-          className={cn("h-6 text-right p-1")}
+          className={cn("h-6 text-right p-1", "number-input-without-step-arrows")}
           size={4}
           // className="h-6 w-20 text-right"
           {...register("length", { valueAsNumber: true })}
@@ -84,10 +84,10 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
 
         <Input
           type="number"
-          step="any"
+          step={.125}
           min={0}
           aria-label="Width"
-          className={cn("h-6 text-right p-1")}
+          className={cn("h-6 text-right p-1", "number-input-without-step-arrows")}
           // className="h-6 w-20 text-right"
           {...register("width", { valueAsNumber: true })}
         />
@@ -97,7 +97,7 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
           step={1}
           min={1}
           aria-label="Quantity"
-          className={cn("h-6 text-right p-1")}
+          className={cn("h-6 text-right p-1", "number-input-without-step-arrows")}
           // className="h-6 w-16 text-right"
           {...register("quantity", { valueAsNumber: true })}
         />
@@ -133,12 +133,15 @@ export function PanelForm({ panelId, className }: PanelFormProps) {
           />
         )}
 
-        <Input
-          aria-label="Label"
-          className={cn("h-6 p-1")}
-          // className="h-6 w-16 text-right"
-          {...register("label")}
-        />
+        {options.labels && (
+
+          <Input
+            aria-label="Label"
+            className={cn("h-6 p-1")}
+            // className="h-6 w-16 text-right"
+            {...register("label")}
+          />
+        )}
 
         <div className="h-6">
           <Button
