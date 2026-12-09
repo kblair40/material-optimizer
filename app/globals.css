@@ -139,6 +139,16 @@
   @apply grid grid-cols-[24px_56px_56px_36px_1fr_1fr_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
 }
 
+@utility ss-form-row {
+  @apply grid grid-cols-[24px_1fr_1fr_42px_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
+}
+@utility ss-form-row-with-materials-or-label {
+  @apply grid grid-cols-[24px_56px_56px_36px_1fr_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
+}
+@utility ss-form-row-with-materials-and-label {
+  @apply grid grid-cols-[24px_56px_56px_36px_1fr_1fr_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
+}
+
 @utility number-input-without-step-arrows {
   @apply [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none;
 }

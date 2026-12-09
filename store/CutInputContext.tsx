@@ -21,12 +21,16 @@ export interface Panel {
 }
 
 export interface StockSheet {
-  id: string;
+  // id: string;
+  id: number;
   length: number;
   width: number;
   quantity: number;
   label: string;
+  order?: number;
+  materialId?: number;
 }
+export type DefaultStockSheet = (Required<Pick<StockSheet, 'id' | 'order'>> & Partial<StockSheet>) | StockSheet
 
 export interface CutOptions {
   kerf: number;
@@ -64,17 +68,25 @@ const makePanel = (numPanels = 0): DefaultPanel => ({
 //   label: "",
 // });
 
-const makeStockSheet = (): StockSheet => ({
-  id: crypto.randomUUID(),
-  length: 0,
-  width: 0,
-  quantity: 1,
-  label: "",
+const makeStockSheet = (numSheets = 0): DefaultStockSheet => ({
+  id: numSheets + 1,
+  order: numSheets + 1,
+  // length: 0,
+  // width: 0,
+  // quantity: 1,
+  // label: "",
 });
+// const makeStockSheet = (): StockSheet => ({
+//   id: crypto.randomUUID(),
+//   length: 0,
+//   width: 0,
+//   quantity: 1,
+//   label: "",
+// });
 
 interface CutInputContextValue {
   panels: DefaultPanel[];
-  stockSheets: StockSheet[];
+  stockSheets: DefaultStockSheet[];
   options: CutOptions;
   addPanel: () => void;
   // updatePanel: (id: number, updates: Partial<Omit<Panel, "id">>) => void;
@@ -82,10 +94,10 @@ interface CutInputContextValue {
   removePanel: (id: number) => void;
   addStockSheet: () => void;
   updateStockSheet: (
-    id: string,
+    id: number,
     updates: Partial<Omit<StockSheet, "id">>
   ) => void;
-  removeStockSheet: (id: string) => void;
+  removeStockSheet: (id: number) => void;
   setOption: <K extends keyof CutOptions>(key: K, value: CutOptions[K]) => void;
   reset: () => void;
 }
@@ -93,10 +105,10 @@ interface CutInputContextValue {
 const CutInputContext = createContext<CutInputContextValue | null>(null);
 
 export function CutInputProvider({ children }: { children: ReactNode }) {
-  // const [panels, setPanels] = useState<Panel[]>([makePanel(), makePanel(1), makePanel(2), makePanel(3)]);
-  const [panels, setPanels] = useState<DefaultPanel[]>([makePanel(), makePanel(1), makePanel(2), makePanel(3)]);
   // const [panels, setPanels] = useState<Panel[]>([]);
-  const [stockSheets, setStockSheets] = useState<StockSheet[]>([]);
+  const [panels, setPanels] = useState<DefaultPanel[]>([makePanel(), makePanel(1), makePanel(2), makePanel(3)]);
+  // const [stockSheets, setStockSheets] = useState<StockSheet[]>([]);
+  const [stockSheets, setStockSheets] = useState<DefaultStockSheet[]>([makeStockSheet(), makeStockSheet(1), makeStockSheet(2), makeStockSheet(3)]);
   const [options, setOptions] = useState<CutOptions>(DEFAULT_OPTIONS);
 
   const addPanel = useCallback(() => {
@@ -121,7 +133,7 @@ export function CutInputProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const updateStockSheet = useCallback(
-    (id: string, updates: Partial<Omit<StockSheet, "id">>) => {
+    (id: number, updates: Partial<Omit<StockSheet, "id">>) => {
       setStockSheets((prev) =>
         prev.map((s) => (s.id === id ? { ...s, ...updates } : s))
       );
@@ -129,7 +141,7 @@ export function CutInputProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  const removeStockSheet = useCallback((id: string) => {
+  const removeStockSheet = useCallback((id: number) => {
     setStockSheets((prev) => prev.filter((s) => s.id !== id));
   }, []);
 
