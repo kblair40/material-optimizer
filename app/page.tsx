@@ -15,7 +15,6 @@ export default function Home() {
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
           <CutInputProvider>
             <div className="w-full shrink-0 md:w-fit md:max-w-fit md:overflow-y-auto">
-            {/* <div className="w-full shrink-0 md:w-71.5 md:min-w-71.5 md:overflow-y-auto"> */}
               <Inputs />
             </div>
 

@@ -25,7 +25,7 @@ export function Inputs() {
       aria-label="Inputs"
       className={cn(
         "flex h-full min-h-0 flex-col border-b border-border md:border-b-0 md:border-r",
-        "max-w-110" 
+        "md:max-w-110" 
       )}
     >
       <Accordion
