@@ -105,7 +105,8 @@ export function Inputs() {
               </div>
             ) : (
               inputs.stockSheets.map(s => {
-                return <StockSheetsForm stockSheetId={s.id} className={panelFormRowClass.replace('panel', 'ss')} key={s.id} />
+                // return <StockSheetsForm stockSheetId={s.id} className={panelFormRowClass.replace('panel', 'ss')} key={s.id} />
+                return <StockSheetsForm stockSheetId={s.id} className={panelFormRowClass} key={s.id} />
               })
             )}
             {/* <div className="flex h-24 items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">
