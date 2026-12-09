@@ -25,7 +25,7 @@ export function Inputs() {
       aria-label="Inputs"
       className={cn(
         "flex h-full min-h-0 flex-col border-b border-border md:border-b-0 md:border-r",
-        "md:max-w-110" 
+        "md:max-w-110"
       )}
     >
       <Accordion
@@ -45,11 +45,12 @@ export function Inputs() {
                 (0)
               </span>
 
-              <span>{panelFormRowClass}</span>
+              {/* <span>{panelFormRowClass}</span> */}
             </span>
           </AccordionTrigger>
           <AccordionContent className="px-3 gap-y-0.5 flex flex-col">
-            <div className={cn(panelFormRowClass, 'text-xs font-medium', '*:border!')}>
+            {/* <div className={cn(panelFormRowClass, 'text-xs font-medium', '*:border!')}> */}
+            <div className={cn(panelFormRowClass, 'text-xs font-medium')}>
               <div className='w-full'></div>
               <div>Length</div>
               <div>Width</div>

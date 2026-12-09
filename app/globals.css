@@ -130,16 +130,13 @@
 }
 
 @utility panel-form-row {
-  @apply grid grid-cols-[24px_56px_56px_32px_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
-  /* @apply grid grid-cols-[20px_48px_48px_32px_minmax(64px,92px)_64px] gap-1 grid-rows-1 text-left *:rounded-sm!; */
-  /* @apply grid grid-cols-[20px_48px_48px_32px_minmax(64px,92px)_auto] gap-1 grid-rows-1 text-left *:rounded-sm!; */
+  @apply grid grid-cols-[24px_1fr_1fr_42px_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
 }
 @utility panel-form-row-with-materials-or-label {
-  /* @apply grid grid-cols-[20px_48px_48px_32px_64px_64px] gap-1 grid-rows-1 text-left *:rounded-sm!; */
-  @apply grid grid-cols-[24px_56px_56px_32px_1fr_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
+  @apply grid grid-cols-[24px_56px_56px_36px_1fr_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
 }
 @utility panel-form-row-with-materials-and-label {
-  @apply grid grid-cols-[24px_56px_56px_32px_1fr_1fr_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
+  @apply grid grid-cols-[24px_56px_56px_36px_1fr_1fr_32px] gap-1 grid-rows-1 text-left *:rounded-sm!;
 }
 
 @utility number-input-without-step-arrows {
